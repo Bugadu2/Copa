@@ -1,0 +1,7 @@
+{
+  "name": "Copa",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
