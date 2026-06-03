@@ -1,2 +1,240 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Copa Theme - Festivo e Multicolor */
+
+:root {
+  /* Cores das Seleções */
+  --color-brasil: #ffd700;
+  --color-brasil-dark: #1e3a5f;
+  --color-argentina: #74acdf;
+  --color-argentina-dark: #003087;
+  --color-franca: #002395;
+  --color-alemanha: #000000;
+  --color-espanha: #ffc400;
+  --color-italia: #009246;
+
+  /* Cor Primária - Amarelo Brasil */
+  --ion-color-primary: #ffd700;
+  --ion-color-primary-rgb: 255, 215, 0;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #e6c200;
+  --ion-color-primary-tint: #ffdb1a;
+
+  /* Cor Secundária - Verde Brasil */
+  --ion-color-secondary: #1e3a5f;
+  --ion-color-secondary-rgb: 30, 58, 95;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #1a3147;
+  --ion-color-secondary-tint: #35526f;
+
+  /* Cor Success - Verde */
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /* Cor Warning - Laranja */
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ad08;
+  --ion-color-warning-tint: #ffca22;
+
+  /* Cor Danger - Vermelho */
+  --ion-color-danger: #eb445a;
+  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cf3c4f;
+  --ion-color-danger-tint: #ed576b;
+
+  /* Fundo Festivo */
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+
+  --ion-text-color: #1e3a5f;
+  --ion-text-color-rgb: 30, 58, 95;
+
+  --ion-border-color: #ffd700;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0a0e27;
+    --ion-background-color-rgb: 10, 14, 39;
+
+    --ion-text-color: #ffd700;
+    --ion-text-color-rgb: 255, 215, 0;
+  }
+}
+
+/* Estilos Globais - Tema Copa */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header com Gradiente */
+ion-header {
+  background: linear-gradient(135deg, #ffd700 0%, #1e3a5f 50%, #009246 100%);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+ion-header ion-title {
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Botões Coloridos */
+ion-button {
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+ion-button[color="primary"] {
+  background: linear-gradient(135deg, #ffd700 0%, #ffdb1a 100%);
+}
+
+ion-button[color="secondary"] {
+  background: linear-gradient(135deg, #1e3a5f 0%, #35526f 100%);
+  color: #ffffff;
+}
+
+/* Cards Festivos */
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(255, 215, 0, 0.15);
+  border-top: 4px solid #ffd700;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 215, 0, 0.05) 100%);
+}
+
+ion-card-header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  color: #ffffff;
+  border-radius: 12px 12px 0 0;
+}
+
+ion-card-title {
+  color: #ffd700;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Segmentos */
+ion-segment {
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  border: 2px solid #ffd700;
+}
+
+ion-segment-button {
+  color: #1e3a5f;
+  font-weight: bold;
+}
+
+ion-segment-button.segment-button-checked {
+  background: #ffd700;
+  color: #1e3a5f;
+}
+
+/* Search Bar */
+ion-searchbar {
+  --background: rgba(255, 215, 0, 0.1);
+  --border-radius: 8px;
+  --box-shadow: 0 2px 8px rgba(30, 58, 95, 0.1);
+}
+
+/* Input Fields */
+ion-input {
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-input::part(native) {
+  border: 2px solid #ffd700 !important;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Animações Festivas */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.festive-bounce {
+  animation: bounce 1s infinite;
+}
+
+.festive-pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Classes de Cores de Seleções */
+.team-brasil {
+  background: linear-gradient(135deg, #ffd700 0%, #1e3a5f 100%);
+  color: #ffffff;
+}
+
+.team-argentina {
+  background: linear-gradient(135deg, #74acdf 0%, #003087 100%);
+  color: #ffffff;
+}
+
+.team-franca {
+  background: linear-gradient(135deg, #002395 0%, #ffffff 100%);
+  color: #ffffff;
+}
+
+.team-alemanha {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: #ffd700;
+}
+
+/* Badge de Troféu */
+.trophy-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #1e3a5f;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(255, 215, 0, 0.4);
+}
+
+/* Bola de Futebol */
+.soccer-ball {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: #000000;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 8px;
+}
+
+.soccer-ball::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+}
