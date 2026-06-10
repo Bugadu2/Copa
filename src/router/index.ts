@@ -8,6 +8,7 @@ import TabsPage from '@/views/TabsPage.vue'
 import Tab1Page from '@/views/Tab1Page.vue'
 import CollectedPage from '@/views/CollectedPage.vue'
 import ProfilePage from '@/views/ProfilePage.vue'
+import AboutPage from '@/views/AboutPage.vue'
 
 import { useAuth } from '@/composables/useAuth'
 
@@ -54,6 +55,10 @@ const routes = [
       {
         path: 'profile',
         component: ProfilePage
+      },
+      {
+        path: 'about',
+        component: AboutPage
       }
     ]
   }

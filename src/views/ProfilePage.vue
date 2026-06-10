@@ -23,6 +23,10 @@
         </ion-card-content>
       </ion-card>
 
+      <ion-button expand="block" color="secondary" routerLink="/tabs/about" class="btn-about">
+        ℹ️ Sobre o App
+      </ion-button>
+
       <ion-button expand="block" color="danger" @click="logout" class="btn-logout">
         🚪 Sair da Conta
       </ion-button>

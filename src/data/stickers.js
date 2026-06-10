@@ -3,14 +3,14 @@ export const stickers = [
     id: 1,
     nome: 'Neymar',
     selecao: 'Brasil',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Neymar_2018.jpg/220px-Neymar_2018.jpg',
+    foto: '/tenor.gif',
     coletada: false
   },
   {
     id: 2,
     nome: 'Messi',
     selecao: 'Argentina',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lionel_Messi_20180626.jpg/220px-Lionel_Messi_20180626.jpg',
+    foto: 'https://tenor.com/pt-BR/view/scuba-scuba-cat-scuba-dance-cat-dancing-cat-gif-3331539172897907390',
     coletada: true
   },
   {
