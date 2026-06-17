@@ -4,90 +4,103 @@ export const stickers = [
     nome: 'Neymar',
     selecao: 'Brasil',
     foto: '/tenor.gif',
+    raridade: 'brilhante',
     coletada: false
   },
   {
     id: 2,
     nome: 'Messi',
     selecao: 'Argentina',
-    foto: 'https://tenor.com/pt-BR/view/scuba-scuba-cat-scuba-dance-cat-dancing-cat-gif-3331539172897907390',
+    foto: '/dale.gif',
+    raridade: 'rara',
     coletada: true
   },
   {
     id: 3,
     nome: 'Mbappé',
     selecao: 'França',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Kylian_Mbapp%C3%A9_2018.jpg/220px-Kylian_Mbapp%C3%A9_2018.jpg',
+    foto: '/love.gif',
+    raridade: 'rara',
     coletada: false
   },
   {
     id: 4,
     nome: 'Cristiano Ronaldo',
     selecao: 'Portugal',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/220px-Cristiano_Ronaldo_2018.jpg',
+    foto: '/yes.gif',
+    raridade: 'brilhante',
     coletada: false
   },
   {
     id: 5,
     nome: 'Kevin De Bruyne',
     selecao: 'Bélgica',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kevin_De_Bruyne_20180610.jpg/220px-Kevin_De_Bruyne_20180610.jpg',
+    foto: '/six.gif',
+    raridade: 'rara',
     coletada: false
   },
   {
     id: 6,
     nome: 'Luka Modrić',
     selecao: 'Croácia',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Luka_Modri%C4%87_2021.jpg/220px-Luka_Modri%C4%87_2021.jpg',
+    foto: '/black.gif',
+    raridade: 'rara',
     coletada: false
   },
   {
     id: 7,
     nome: 'Harry Kane',
     selecao: 'Inglaterra',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Harry_Kane_2018.jpg/220px-Harry_Kane_2018.jpg',
+    foto: '/miss.gif',
+    raridade: 'comum',
     coletada: false
   },
   {
     id: 8,
     nome: 'Manuel Neuer',
     selecao: 'Alemanha',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Manuel_Neuer_2018.jpg/220px-Manuel_Neuer_2018.jpg',
+    foto: '/helo.gif',
+    raridade: 'comum',
     coletada: false
   },
   {
     id: 9,
     nome: 'Virgil van Dijk',
     selecao: 'Holanda',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Virgil_van_Dijk_%282023%29.jpg/220px-Virgil_van_Dijk_%282023%29.jpg',
+    foto: '/confuso.gif',
+    raridade: 'rara',
     coletada: false
   },
   {
     id: 10,
     nome: 'Karim Benzema',
     selecao: 'França',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Karim_Benzema_2018.jpg/220px-Karim_Benzema_2018.jpg',
+    foto: '/sherek.gif',
+    raridade: 'rara',
     coletada: false
   },
   {
     id: 11,
     nome: 'Son Heung-min',
     selecao: 'Coreia do Sul',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Son_Heung-min_2019.jpg/220px-Son_Heung-min_2019.jpg',
+    foto: '/ai.gif',
+    raridade: 'comum',
     coletada: false
   },
   {
     id: 12,
     nome: 'Alisson Becker',
     selecao: 'Brasil',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Alisson_in_2022.jpg/220px-Alisson_in_2022.jpg',
+    foto: '/shocado.gif',
+    raridade: 'comum',
     coletada: false
   },
   {
     id: 13,
     nome: 'N´Golo Kanté',
     selecao: 'França',
-    foto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/N%27Golo_Kant%C3%A9_2018.jpg/220px-N%27Golo_Kant%C3%A9_2018.jpg',
+    foto: '/aham.gif',
+    raridade: 'rara',
     coletada: false
   }
 ]

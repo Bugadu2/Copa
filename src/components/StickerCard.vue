@@ -13,6 +13,10 @@
 
     <p class="sticker-selecao">{{ sticker.selecao }}</p>
 
+    <div class="sticker-meta">
+      <span class="rarity-tag" :class="`rarity-${sticker.raridade}`">{{ sticker.raridade }}</span>
+    </div>
+
     <ion-button
       expand="block"
       :color="sticker.coletada ? 'danger' : 'primary'"
@@ -31,7 +35,6 @@
 <script setup>
 import {
   IonCard,
-  IonCardHeader,
   IonCardContent,
   IonButton
 } from '@ionic/vue'
@@ -108,6 +111,36 @@ ion-card:hover .sticker-image {
   font-size: 14px;
   margin: 0 0 12px 0;
   font-weight: 600;
+}
+
+.sticker-meta {
+  margin-bottom: 12px;
+}
+
+.rarity-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rarity-comum {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.rarity-rara {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.rarity-brilhante {
+  background: rgba(234, 179, 8, 0.16);
+  color: #92400e;
 }
 
 .toggle-btn {
