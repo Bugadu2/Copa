@@ -1,83 +1,97 @@
-import { CapacitorSQLite, SQLiteDBConnection } from "@capacitor-community/sqlite";
-
-const dbName = 'appdatabase';
-let db: SQLiteDBConnection
-
-export async function initDatabase() {
-    try {
-        db = await CapacitorSQLite.createConnection({ database: dbName });
-        await db.open();
-        await db.execute
-        (`CREATE TABLE IF NOT EXISTS contatos (
+import { CapacitorSQLite, SQLiteConnection ,SQLiteDBConnection } from '@capacitor-community/sqlite';
+ 
+const dbName = 'appdata'
+let db: SQLiteDBConnection | null = null
+let initialized = false
+const sqliteConnection = new SQLiteConnection(CapacitorSQLite);
+ 
+async function ensureDatabase() {
+    if (initialized && db){
+        return
+    }
+    if (!db){
+        db = await sqliteConnection.createConnection(dbName, false, 'no-encypytion', 1, false)
+    }
+ 
+     await db.open()
+     await db.execute(
+         `CREATE TABLE IF NOT EXISTS contatos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
+            nome TEXT NOT NULL,
             email TEXT NOT NULL,
             telefone TEXT
-        )`);
-
-        await db.execute(`CREATE TABLE IF NOT EXISTS usuarios (
+        );`,
+     )
+     await db.execute(
+         `CREATE TABLE IF NOT EXISTS usuario (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nome TEXT NOT NULL,
             login TEXT NOT NULL UNIQUE,
-            senha TEXT NOT NULL
-        )`);
-
-        console.log('Database initialized successfully');
-    } 
-    catch (error) {
-      console.error('Error initializing database:', error);
-      }
+            senha TEXT
+        );`,
+  )
+ 
+   initialized = true
 }
-
-export async function addContato(id: number, name: string, email: string, telefone: string) {
-    const query = `INSERT INTO contatos (id, name, email, telefone) VALUES (?, ?, ?, ?)`;
-    await db.run({ statement: query, values: [id, name, email, telefone] });
+ 
+function getDb() {
+    if (!db) {
+        throw new Error('Database ainda não inicializado')
+    }
+    return db
 }
-
-export async function listContatos() {
-    const result = await db.query({ statement: `SELECT * FROM contatos` });
-    return result.values || [];
+ 
+export async function initDatabase() {
+    try {
+        await ensureDatabase()
+    } catch (error) {
+        console.error('Erro ao inicializar o Db:', error)
+        throw error
+    }
 }
-
-export async function deleteContatoById(id: number) {
-    const query = `DELETE FROM contatos WHERE id = ?`;
-   return await db.run({ statement: query, values: [id] });
+ 
+export async function addContato(nome: string, email: string, telefone?: string) {
+    await ensureDatabase()
+    const query = 'INSERT INTO contatos (nome, email, telefone) VALUES (?, ?, ?);'
+    await getDb().run(query, [nome, email, telefone])
 }
-
-export async function updateContato(id: number, name: string, email: string, telefone: string) {
-    const query = `UPDATE contatos SET name = ?, email = ?, telefone = ? WHERE id = ?`;
-    await db.run({ statement: query, values: [name, email, telefone, id] });
+export async function listarContatos() {
+    await ensureDatabase()
+    const result = await getDb().query('SELECT * FROM contatos;')
+    return result.values || []
 }
-
+ 
+export async function deletarContatoById(id: number){
+    const query = 'DELETE FROM contatos WHERE id = ?';
+    await ensureDatabase()
+    return await getDb().run(query, [id])
+}
+export async function updateContato(id: number, nome: string, email: string, telefone: string) {
+    const query = 'UPDATE contatos SET nome = ?, email = ?, telefone = ? WHERE id = ?';
+    await ensureDatabase()
+    await getDb().run(query, [nome, email, telefone, id])
+}
 export async function findContatoById(id: number) {
-    const query = `SELECT * FROM contatos WHERE id = ?`;
-    const result = await db.query({ statement: query, values: [id] });
-    return result.values?.[0] || null;
-}
-
-export async function addUsuario(nome: string, login: string, senha: string) {
-    const query = `INSERT INTO usuarios (nome, login, senha) VALUES (?, ?, ?)`;
-    return await db.run({ statement: query, values: [nome, login, senha] });
-}
-
-export async function realizarLogin(login: string, senha: string) {
-    const query = `SELECT id, nome, login FROM usuarios WHERE login = ? AND senha = ?`;
-    const result = await db.query({ statement: query, values: [login, senha] });
-    return result.values?.[0] || null;
-}
-
-export async function updateUsuario(id: number, nome: string, login: string, senha: string) {
-    const query = `UPDATE usuarios SET nome = ?, login = ?, senha = ? WHERE id = ?`;
-    return await db.run({ statement: query, values: [nome, login, senha, id] });
-}
-
-export async function listUsuarios() {
-    const result = await db.query({ statement: `SELECT id, nome, login FROM usuarios` });
+    const query = 'SELECT * FROM contatos WHERE id = ?';
+    await ensureDatabase()
+    const result = await getDb().query(query, [id])
     return result.values || [];
 }
-
-export async function findUsuarioById(id: number) {
-    const query = `SELECT id, nome, login FROM usuarios WHERE id = ?`;
-    const result = await db.query({ statement: query, values: [id] });
-    return result.values?.[0] || null;
+export async function addUsuario(nome: string, login: string, senha: string) {
+    const query = 'INSERT INTO usuario (nome, login, senha) VALUES (?, ?, ?);'
+    await ensureDatabase()
+    await getDb().run(query, [nome, login, senha])
+}
+ 
+export async function updateUsuario(id: number, nome: string, login: string, senha: string) {
+    const query = 'UPDATE usuario SET nome = ?, login = ?, senha = ? WHERE id = ?;'
+    await ensureDatabase()
+    await getDb().run(query, [nome, login, senha, id])
+}
+ 
+export async function realizarLogin(login: string, senha: string) {
+    const query = 'SELECT * FROM usuario WHERE login = ? AND senha = ?';
+    await ensureDatabase()
+    const result = await getDb().query(query, [login, senha]);
+    return result.values || [];
 }
