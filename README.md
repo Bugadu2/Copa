@@ -1,6 +1,6 @@
 # Álbum de Figurinhas da Copa
 
-Aluno: John Vitor resin Nogueira
+Aluno: John Vitor
 
 Curso: Técnico em Desenvolvimento de Sistemas
 
