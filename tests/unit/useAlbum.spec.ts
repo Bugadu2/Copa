@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { calcularConquistas } from '@/composables/useAlbum'
+import { calcularConquistas, getStorageKeyForUser } from '@/composables/useAlbum'
+
+describe('getStorageKeyForUser', () => {
+  it('gera chaves diferentes para contas diferentes', () => {
+    expect(getStorageKeyForUser('albumStickers', 'ana@email.com')).not.toBe(
+      getStorageKeyForUser('albumStickers', 'bia@email.com')
+    )
+  })
+})
 
 describe('calcularConquistas', () => {
   it('desbloqueia conquistas conforme o progresso do álbum', () => {
