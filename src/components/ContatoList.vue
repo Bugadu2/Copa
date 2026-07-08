@@ -66,7 +66,7 @@
 <script setup lang="ts">
 import {ref,onMounted, onBeforeUnmount, computed} from 'vue';
 import { IonAlert, IonItem, IonList, IonItemOption, IonItemSliding, IonLabel } from '@ionic/vue';
-import { listContatos, updateContato, deleteContatoById } from '@/services/database';
+import { listarContatos, updateContato, deletarContatoById } from '@/services/database';
 
 const contatos = ref<any[]>([]);
 const editAlert = ref({ open: false, error: '', data: { id: null as number | null, nome: '', email: '', telefone: '' } });
@@ -79,7 +79,7 @@ const editImputs = computed(() => [
 ]);
 
 async function load() {
-  contatos.value = await listContatos();
+  contatos.value = await listarContatos();
 }
 function handleContatoSalvo() {
   load();
@@ -136,7 +136,7 @@ function editarContato(contato: any) {
         return
     }
 
-    await deleteContatoById(deleteAlert.value.contatoId);
+    await deletarContatoById(deleteAlert.value.contatoId);
     closeDeleteAlert()
     load();
    }
