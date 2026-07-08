@@ -9,6 +9,7 @@ import Tab1Page from '@/views/Tab1Page.vue'
 import CollectedPage from '@/views/CollectedPage.vue'
 import ProfilePage from '@/views/ProfilePage.vue'
 import AboutPage from '@/views/AboutPage.vue'
+import AchievementsPage from '@/views/AchievementsPage.vue'
 
 import { useAuth } from '@/composables/useAuth'
 
@@ -59,6 +60,10 @@ const routes = [
       {
         path: 'about',
         component: AboutPage
+      },
+      {
+        path: 'achievements',
+        component: AchievementsPage
       }
     ]
   }

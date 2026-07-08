@@ -14,6 +14,11 @@
           <ion-label>Coletadas</ion-label>
         </ion-tab-button>
 
+        <ion-tab-button tab="achievements" href="/tabs/achievements" class="tab-button-custom">
+          <span class="tab-icon">🏅</span>
+          <ion-label>Conquistas</ion-label>
+        </ion-tab-button>
+
         <ion-tab-button tab="profile" href="/tabs/profile" class="tab-button-custom">
           <span class="tab-icon">👤</span>
           <ion-label>Perfil</ion-label>
