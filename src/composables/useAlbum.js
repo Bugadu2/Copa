@@ -1,62 +1,17 @@
-import { ref, computed, watch } from 'vue'
-import { stickers } from '../data/stickers'
+﻿import { ref, computed, watch } from 'vue'
 import { useAuth } from './useAuth'
+import {
+  getUserStickers,
+  updateSticker,
+  getUserAchievements,
+  saveAchievements,
+  getLastCollectedStickers
+} from '@/services/database'
 
-const STORAGE_KEY = 'albumStickers'
-const ACHIEVEMENTS_STORAGE_KEY = 'albumAchievements'
-
-const normalizeEmail = (email) => (email || '').trim().toLowerCase()
-
-export const getStorageKeyForUser = (baseKey, email) => {
-  const normalized = normalizeEmail(email)
-  return normalized ? `${baseKey}:${normalized}` : baseKey
-}
-
-const getCurrentUserStorageKey = (baseKey) => {
-  const { user } = useAuth()
-  return getStorageKeyForUser(baseKey, user.value?.email)
-}
-
-const loadStickers = () => {
-  const storageKey = getCurrentUserStorageKey(STORAGE_KEY)
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || 'null')
-    if (Array.isArray(stored) && stored.length > 0) {
-      return stored
-    }
-  } catch {
-    // Ignorar e usar as figurinhas padrão
-  }
-
-  return stickers.map((item) => ({ ...item }))
-}
-
-const saveStickers = (list) => {
-  const storageKey = getCurrentUserStorageKey(STORAGE_KEY)
-  localStorage.setItem(storageKey, JSON.stringify(list))
-}
-
-const loadAchievements = () => {
-  const storageKey = getCurrentUserStorageKey(ACHIEVEMENTS_STORAGE_KEY)
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || 'null')
-    if (Array.isArray(stored) && stored.length > 0) {
-      return stored
-    }
-  } catch {
-    // Ignorar e usar a lista padrão
-  }
-
-  return []
-}
-
-const saveAchievements = (list) => {
-  const storageKey = getCurrentUserStorageKey(ACHIEVEMENTS_STORAGE_KEY)
-  localStorage.setItem(storageKey, JSON.stringify(list))
-}
-
-const lista = ref(loadStickers())
-const conquistasPersistidas = ref(loadAchievements())
+const lista = ref([])
+const conquistasPersistidas = ref([])
+const sortOrder = ref('desc')
+const lastCollected = ref([])
 
 const achievementTemplates = [
   {
@@ -120,73 +75,99 @@ const achievementTemplates = [
     nome: 'Álbum Quase Completo',
     descricao: 'Completar 80% do álbum.',
     icone: '📈',
-    regra: (itens) => (itens.filter((item) => item.coletada).length / itens.length) * 100 >= 80
+    regra: (itens) => itens.length > 0 && (itens.filter((item) => item.coletada).length / itens.length) * 100 >= 80
   },
   {
     id: 'campeao-da-copa',
     nome: 'Campeão da Copa',
     descricao: 'Completar 100% do álbum.',
     icone: '🏆',
-    regra: (itens) => (itens.filter((item) => item.coletada).length / itens.length) * 100 >= 100
+    regra: (itens) => itens.length > 0 && (itens.filter((item) => item.coletada).length / itens.length) * 100 >= 100
   }
 ]
 
-export const calcularConquistas = (itens) => {
-  const total = itens.length || 1
-  const coletadas = itens.filter((item) => item.coletada).length
+const getAchievementsFromTemplates = (itens) => {
+  return achievementTemplates.map((template) => {
+    const desbloqueada = template.regra(itens)
+    const persistida = conquistasPersistidas.value.find((item) => item.id === template.id)
 
-  return achievementTemplates.map((template) => ({
-    ...template,
-    desbloqueada: template.regra(itens),
-    dataDesbloqueio: template.regra(itens)
-      ? (conquistasPersistidas.value.find((item) => item.id === template.id)?.dataDesbloqueio || new Date().toISOString())
-      : null,
-    percentual: Math.round((coletadas / total) * 100)
-  }))
+    return {
+      ...template,
+      desbloqueada,
+      dataDesbloqueio: desbloqueada ? persistida?.dataDesbloqueio || new Date().toISOString() : null
+    }
+  })
 }
 
-export function useAlbum() {
+export const useAlbum = () => {
   const { user } = useAuth()
   const busca = ref('')
   const filtro = ref('todos')
 
-  const syncStateForUser = () => {
-    lista.value = loadStickers()
-    conquistasPersistidas.value = loadAchievements()
+  const loadLastCollected = async () => {
+    if (!user.value?.email) {
+      lastCollected.value = []
+      return
+    }
+
+    lastCollected.value = await getLastCollectedStickers(user.value.email, 10, sortOrder.value.toUpperCase())
+  }
+
+  const syncStateForUser = async () => {
+    if (!user.value?.email) return
+
+    lista.value = await getUserStickers(user.value.email)
+    conquistasPersistidas.value = await getUserAchievements(user.value.email)
+    await loadLastCollected()
   }
 
   watch(
     () => user.value?.email,
-    () => {
-      syncStateForUser()
+    async () => {
+      await syncStateForUser()
     },
     { immediate: true }
   )
 
-  const marcarColetada = (id) => {
+  watch(sortOrder, async () => {
+    await loadLastCollected()
+  })
+
+  const marcarColetada = async (id) => {
+    if (!user.value?.email) return
     const figurinha = lista.value.find((item) => item.id === id)
     if (!figurinha) return
 
-    const estavaColetada = figurinha.coletada
     figurinha.coletada = !figurinha.coletada
-    saveStickers(lista.value)
+    figurinha.collected_at = figurinha.coletada ? new Date().toISOString() : null
 
-    const atualizadas = calcularConquistas(lista.value)
+    await updateSticker(user.value.email, figurinha)
+
+    const atualizadas = getAchievementsFromTemplates(lista.value)
     const novasConquistas = atualizadas.map((conquista) => {
       const existente = conquistasPersistidas.value.find((item) => item.id === conquista.id)
       if (!conquista.desbloqueada) {
         return existente || { ...conquista, dataDesbloqueio: null }
       }
-
       if (existente?.desbloqueada) {
         return { ...existente, ...conquista }
       }
-
       return { ...conquista, dataDesbloqueio: new Date().toISOString() }
     })
 
     conquistasPersistidas.value = novasConquistas
-    saveAchievements(conquistasPersistidas.value)
+    await saveAchievements(user.value.email, conquistasPersistidas.value)
+    await loadLastCollected()
+  }
+
+  const toggleFavorite = async (id) => {
+    if (!user.value?.email) return
+    const figurinha = lista.value.find((item) => item.id === id)
+    if (!figurinha) return
+
+    figurinha.favorite = !figurinha.favorite
+    await updateSticker(user.value.email, figurinha)
+    await loadLastCollected()
   }
 
   const resultado = computed(() => {
@@ -208,33 +189,27 @@ export function useAlbum() {
   })
 
   const total = computed(() => lista.value.length)
-
   const coletadas = computed(() => lista.value.filter((item) => item.coletada).length)
   const raras = computed(() => lista.value.filter((item) => item.coletada && item.raridade === 'rara').length)
   const brilhantes = computed(() => lista.value.filter((item) => item.coletada && item.raridade === 'brilhante').length)
-  const percentualConclusao = computed(() => Math.round((coletadas.value / total.value) * 100))
+  const percentualConclusao = computed(() => (total.value > 0 ? Math.round((coletadas.value / total.value) * 100) : 0))
+  const faltantes = computed(() => total.value - coletadas.value)
+
   const colecoesCompletas = computed(() => {
     const agrupadas = lista.value.reduce((acc, item) => {
-      if (!acc[item.selecao]) {
-        acc[item.selecao] = []
-      }
+      if (!acc[item.selecao]) acc[item.selecao] = []
       acc[item.selecao].push(item)
       return acc
     }, {})
 
-    return Object.values(agrupadas).filter((grupo) =>
-      grupo.every((item) => item.coletada)
-    ).length
+    return Object.values(agrupadas).filter((grupo) => grupo.every((item) => item.coletada)).length
   })
 
   const conquistas = computed(() => {
-    const atualizadas = calcularConquistas(lista.value)
-    const merged = atualizadas.map((conquista) => {
+    const atualizadas = getAchievementsFromTemplates(lista.value)
+    return atualizadas.map((conquista) => {
       const persistida = conquistasPersistidas.value.find((item) => item.id === conquista.id)
-      if (!persistida) {
-        return conquista
-      }
-
+      if (!persistida) return conquista
       return {
         ...conquista,
         ...persistida,
@@ -242,9 +217,39 @@ export function useAlbum() {
         dataDesbloqueio: persistida.desbloqueada ? persistida.dataDesbloqueio || conquista.dataDesbloqueio : null
       }
     })
-
-    return merged
   })
+
+  const pontosTotais = computed(() => {
+    return coletadas.value * 10 + raras.value * 5 + brilhantes.value * 8 + lista.value.filter((item) => item.favorite).length * 3
+  })
+
+  const nivel = computed(() => {
+    const points = pontosTotais.value
+    if (points < 100) return 'Bronze'
+    if (points < 250) return 'Prata'
+    if (points < 500) return 'Ouro'
+    return 'Diamante'
+  })
+
+  const progressToNextLevel = computed(() => {
+    const points = pontosTotais.value
+    if (points < 100) return points / 100
+    if (points < 250) return (points - 100) / 150
+    if (points < 500) return (points - 250) / 250
+    return 1
+  })
+
+  const pontosParaProximoNivel = computed(() => {
+    const points = pontosTotais.value
+    if (points < 100) return 100 - points
+    if (points < 250) return 250 - points
+    if (points < 500) return 500 - points
+    return 0
+  })
+
+  const toggleSortOrder = () => {
+    sortOrder.value = sortOrder.value === 'desc' ? 'asc' : 'desc'
+  }
 
   return {
     lista,
@@ -256,8 +261,17 @@ export function useAlbum() {
     raras,
     brilhantes,
     percentualConclusao,
+    faltantes,
     colecoesCompletas,
     conquistas,
-    marcarColetada
+    marcarColetada,
+    toggleFavorite,
+    pontosTotais,
+    nivel,
+    progressToNextLevel,
+    pontosParaProximoNivel,
+    lastCollected,
+    sortOrder,
+    toggleSortOrder
   }
 }

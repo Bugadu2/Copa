@@ -17,14 +17,26 @@
       <span class="rarity-tag" :class="`rarity-${sticker.raridade}`">{{ sticker.raridade }}</span>
     </div>
 
-    <ion-button
-      expand="block"
-      :color="sticker.coletada ? 'danger' : 'primary'"
-      @click="$emit('toggle', sticker.id)"
-      class="toggle-btn"
-    >
-      {{ sticker.coletada ? '🗑️ Remover' : '⭐ Coletar' }}
-    </ion-button>
+    <div class="action-row">
+      <ion-button
+        fill="outline"
+        :color="sticker.favorite ? 'warning' : 'medium'"
+        size="small"
+        @click="$emit('favorite', sticker.id)"
+        class="favorite-btn"
+      >
+        {{ sticker.favorite ? '★ Favorito' : '☆ Favoritar' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        :color="sticker.coletada ? 'danger' : 'primary'"
+        @click="$emit('toggle', sticker.id)"
+        class="toggle-btn"
+      >
+        {{ sticker.coletada ? '🗑️ Remover' : '⭐ Coletar' }}
+      </ion-button>
+    </div>
 
   </ion-card-content>
 
@@ -41,7 +53,7 @@ import {
 defineProps({
   sticker: Object
 })
-defineEmits(['toggle']);
+defineEmits(['toggle','favorite']);
 
 </script>
 
@@ -143,8 +155,9 @@ ion-card:hover .sticker-image {
   color: #92400e;
 }
 
-.toggle-btn {
+.toggle','favorite-btn {
   font-weight: bold;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 </style>
+

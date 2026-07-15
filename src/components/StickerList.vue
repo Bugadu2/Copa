@@ -5,7 +5,8 @@
     v-for="item in stickers"
     :key="item.id"
     :sticker="item"
-    @toggle="$emit('toggle',$event)"
+    @toggle="$emit('toggle', $event)"
+    @favorite="$emit('favorite', $event)"
   />
 </div>
 
@@ -15,9 +16,9 @@
 import StickerCard from "./StickerCard.vue";
 
 defineProps({
-  stickers:Array
+  stickers: Array
 });
-defineEmits(['toggle'])
+defineEmits(['toggle','favorite'])
 
 </script>
 
@@ -38,3 +39,4 @@ defineEmits(['toggle'])
   }
 }
 </style>
+

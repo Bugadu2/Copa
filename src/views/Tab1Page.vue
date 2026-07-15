@@ -54,8 +54,9 @@ Coletadas: {{ coletadas }}
 </ion-card>
 
 <StickerList
-:stickers="resultado"
-@toggle="marcarColetada"
+  :stickers="resultado"
+  @toggle="marcarColetada"
+  @favorite="toggleFavorite"
 />
 
 </ion-content>
@@ -90,7 +91,8 @@ const {
   resultado,
   total,
   coletadas,
-  marcarColetada
+  marcarColetada,
+  toggleFavorite
 } = useAlbum();
 
 const { logout: authLogout } = useAuth();
