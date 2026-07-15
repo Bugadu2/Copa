@@ -10,8 +10,9 @@
 </div>
 
 <StickerList
-:stickers="listaColetada"
-@toggle="marcarColetada"
+  :stickers="listaColetada"
+  @toggle="marcarColetada"
+  @favorite="toggleFavorite"
 />
 
 </ion-content>
@@ -40,8 +41,9 @@ import StickerList from "../components/StickerList.vue";
 import { useAlbum } from "../composables/useAlbum";
 
 const {
- lista,
- marcarColetada
+  lista,
+  marcarColetada,
+  toggleFavorite
 } = useAlbum();
 
 const listaColetada = computed(() => 

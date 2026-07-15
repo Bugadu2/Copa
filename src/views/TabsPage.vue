@@ -19,6 +19,11 @@
           <ion-label>Conquistas</ion-label>
         </ion-tab-button>
 
+        <ion-tab-button tab="statistics" href="/tabs/statistics" class="tab-button-custom">
+          <span class="tab-icon">📊</span>
+          <ion-label>Estatísticas</ion-label>
+        </ion-tab-button>
+
         <ion-tab-button tab="profile" href="/tabs/profile" class="tab-button-custom">
           <span class="tab-icon">👤</span>
           <ion-label>Perfil</ion-label>
