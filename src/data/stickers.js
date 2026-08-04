@@ -13,7 +13,7 @@ export const stickers = [
     selecao: 'Argentina',
     foto: '/dale.gif',
     raridade: 'rara',
-    coletada: true
+    coletada: false
   },
   {
     id: 3,
