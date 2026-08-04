@@ -1,12 +1,26 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { stickers } from '../data/stickers'
+import { useAuth } from './useAuth'
 
 const STORAGE_KEY = 'albumStickers'
 const ACHIEVEMENTS_STORAGE_KEY = 'albumAchievements'
 
+const normalizeEmail = (email) => (email || '').trim().toLowerCase()
+
+export const getStorageKeyForUser = (baseKey, email) => {
+  const normalized = normalizeEmail(email)
+  return normalized ? `${baseKey}:${normalized}` : baseKey
+}
+
+const getCurrentUserStorageKey = (baseKey) => {
+  const { user } = useAuth()
+  return getStorageKeyForUser(baseKey, user.value?.email)
+}
+
 const loadStickers = () => {
+  const storageKey = getCurrentUserStorageKey(STORAGE_KEY)
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+    const stored = JSON.parse(localStorage.getItem(storageKey) || 'null')
     if (Array.isArray(stored) && stored.length > 0) {
       return stored
     }
@@ -18,12 +32,14 @@ const loadStickers = () => {
 }
 
 const saveStickers = (list) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
+  const storageKey = getCurrentUserStorageKey(STORAGE_KEY)
+  localStorage.setItem(storageKey, JSON.stringify(list))
 }
 
 const loadAchievements = () => {
+  const storageKey = getCurrentUserStorageKey(ACHIEVEMENTS_STORAGE_KEY)
   try {
-    const stored = JSON.parse(localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY) || 'null')
+    const stored = JSON.parse(localStorage.getItem(storageKey) || 'null')
     if (Array.isArray(stored) && stored.length > 0) {
       return stored
     }
@@ -35,7 +51,8 @@ const loadAchievements = () => {
 }
 
 const saveAchievements = (list) => {
-  localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(list))
+  const storageKey = getCurrentUserStorageKey(ACHIEVEMENTS_STORAGE_KEY)
+  localStorage.setItem(storageKey, JSON.stringify(list))
 }
 
 const lista = ref(loadStickers())
@@ -129,8 +146,22 @@ export const calcularConquistas = (itens) => {
 }
 
 export function useAlbum() {
+  const { user } = useAuth()
   const busca = ref('')
   const filtro = ref('todos')
+
+  const syncStateForUser = () => {
+    lista.value = loadStickers()
+    conquistasPersistidas.value = loadAchievements()
+  }
+
+  watch(
+    () => user.value?.email,
+    () => {
+      syncStateForUser()
+    },
+    { immediate: true }
+  )
 
   const marcarColetada = (id) => {
     const figurinha = lista.value.find((item) => item.id === id)

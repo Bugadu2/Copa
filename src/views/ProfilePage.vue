@@ -45,10 +45,20 @@ import {
   IonCardContent
 } from '@ionic/vue'
 
+import { useRouter } from 'vue-router'
 import { useAlbum } from '@/composables/useAlbum'
 import { useAuth } from '@/composables/useAuth'
-const { user, logout } = useAuth()
+
 const { coletadas } = useAlbum()
+const router = useRouter()
+
+const { user, logout: authLogout } = useAuth();
+
+const logout = () => {
+  authLogout();
+  router.push('/login');
+}
+
 </script>
 
 <style scoped>
